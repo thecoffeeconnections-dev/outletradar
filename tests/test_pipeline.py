@@ -144,3 +144,12 @@ class ProductPageTest(unittest.TestCase):
         html = '<meta property="product:price:amount" content="299"><h1>Stekpanna</h1>'
         r = parse_product_page(html, "https://www.jula.se/x-1/", {"regular_rx": r"Rek\. ca pris:?\s*([\d\s.,]+)"})
         self.assertIsNone(r["regular_price"])
+
+
+class MetaPriceTest(unittest.TestCase):
+    def test_machine_format(self):
+        from outletradar.adapters.kjell import meta_price
+        self.assertEqual(meta_price("240.000000"), 240.0)
+        self.assertEqual(meta_price("2835.000000000"), 2835.0)
+        self.assertEqual(meta_price("45.000"), 45.0)
+        self.assertEqual(meta_price("99,90"), 99.9)

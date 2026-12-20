@@ -48,8 +48,10 @@ class Fetcher:
         return rp.can_fetch(USER_AGENT, url)
 
     # -- fetch ----------------------------------------------------------------
+    host_interval: dict = {}
+
     def _throttle(self, host: str):
-        wait = self.min_interval - (time.monotonic() - self._last.get(host, 0))
+        wait = self.host_interval.get(host, self.min_interval) - (time.monotonic() - self._last.get(host, 0))
         if wait > 0:
             time.sleep(wait)
         self._last[host] = time.monotonic()

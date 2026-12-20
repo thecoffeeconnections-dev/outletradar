@@ -18,6 +18,17 @@ from .jsonld import extract_products, links_from_listing
 from ..normalize import parse_price
 
 
+def meta_price(value):
+    """Meta/JSON prices are machine format ('240.000000'): '.' is always the decimal point."""
+    if value is None:
+        return None
+    v = str(value).strip().replace(",", ".") if str(value).strip().count(",") == 1 and "." not in str(value) else str(value).strip()
+    try:
+        return float(v)
+    except ValueError:
+        return parse_price(value)
+
+
 def _meta(root, *names):
     for m in root.find_all("meta"):
         k = m.attrs.get("property") or m.attrs.get("name") or ""
@@ -29,7 +40,7 @@ def _meta(root, *names):
 def parse_product_page(html: str, url: str, cfg: dict) -> dict | None:
     root = dom.parse(html)
     ld = next(iter(extract_products(html, url)), {})
-    price = parse_price(_meta(root, "product:price:amount", "og:price:amount")) or parse_price(ld.get("price"))
+    price = meta_price(_meta(root, "product:price:amount", "og:price:amount")) or parse_price(ld.get("price"))
     if price is None:
         return None
     for s in root.find_all("script") + root.find_all("style"):
@@ -68,7 +79,11 @@ class ProductPageAdapter(Adapter):
         for lu in self.cfg.get("listing_urls", []):
             for i in range(1, self.cfg.get("pages", 1) + 1):
                 u = lu.format(page=i)
-                html = self.fetcher.get(u)
+                try:
+                    html = self.fetcher.get(u)
+                except Exception as e:
+                    print(f"  [debug] listing {u} failed: {e}")
+                    break
                 found = links_from_listing(html, u, pat)
                 if not found:
                     sample = [a.attrs.get("href") for a in dom.parse(html).find_all("a") if a.attrs.get("href")][:12]
@@ -89,3 +104,8 @@ class ProductPageAdapter(Adapter):
                 continue
             if rec:
                 yield rec
+            elif not getattr(self, "_debugged", False):
+                self._debugged = True
+                html = self.fetcher.get(url)
+                metas = [(m.attrs.get("property") or m.attrs.get("name")) for m in dom.parse(html).find_all("meta")]
+                print(f"  [debug] no price on {url}: {len(html)} bytes, ld+json={'ld+json' in html}, metas={[m for m in metas if m][:25]}")

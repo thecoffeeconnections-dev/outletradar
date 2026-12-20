@@ -133,7 +133,11 @@ class JsonLdAdapter(Adapter):
             pages = self.cfg.get("pages", 1)
             for i in range(1, pages + 1):
                 u = lu.format(page=i) if "{page}" in lu else lu
-                html = self.fetcher.get(u)
+                try:
+                    html = self.fetcher.get(u)
+                except Exception as e:
+                    print(f"  [debug] listing {u} failed: {e}")
+                    break
                 found = links_from_listing(html, u, pat)
                 if not found:
                     sample = [a.attrs.get("href") for a in dom.parse(html).find_all("a") if a.attrs.get("href")][:12]

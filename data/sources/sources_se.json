@@ -30,7 +30,7 @@
     "https://www.booztlet.com/se/sv/man/klader?page={page}",
     "https://www.booztlet.com/se/sv/barn/klader?page={page}"
    ],
-   "pages": 3,
+   "pages": 2,
    "link_pattern": "/se/sv/[^/]+/[^/]+_\\d+/\\d+$",
    "max_products": 1500,
    "default_condition": "clearance",
@@ -116,7 +116,7 @@
   },
   {
    "id": "cremashop_outlet_se",
-   "adapter": "jsonld",
+   "adapter": "product_page",
    "retailer": "Cremashop",
    "country": "SE",
    "currency": "SEK",
@@ -131,7 +131,9 @@
     "cremashop.se"
    ],
    "enabled": true,
-   "status_note": "Outlet: demo units, briefly tested or warranty-serviced machines and dented packaging. One unit per listing."
+   "status_note": "Outlet: demo units, briefly tested or warranty-serviced machines and dented packaging. One unit per listing.",
+   "regular_rx": "(?:Regular price|Ordinarie pris|Ord\\. pris)[^\\d]{0,20}([\\d\\s\\u00a0.,]+)",
+   "condition_text": "Cremashop outlet: demo, kort testad, garantiservad eller skadad förpackning (se produktsidan)"
   },
   {
    "id": "kjell_outlet_v2",
@@ -241,5 +243,8 @@
   "kjell_outlet_se"
  ],
  "time_budget_s": 900,
- "total_budget_s": 3600
+ "total_budget_s": 3600,
+ "host_interval_s": {
+  "www.booztlet.com": 8.0
+ }
 }

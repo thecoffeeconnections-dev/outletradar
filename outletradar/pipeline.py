@@ -72,6 +72,7 @@ def run(config_path: Path, db_path: Path, out_dir: Path, only: list[str] | None 
     cfg_all = load_json(config_path)
     stores = load_json(ROOT / "data/sources/stores.json")
     fetcher = Fetcher(ROOT / ".cache", min_interval=cfg_all.get("min_interval_s", 3.0))
+    fetcher.host_interval = dict(cfg_all.get("host_interval_s", {}))
     store = Store(db_path)
     run_at = now_iso()
     summary = {}

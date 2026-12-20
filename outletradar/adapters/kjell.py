@@ -19,6 +19,17 @@ from . import dom
 from .jsonld import links_from_listing
 from ..normalize import parse_price
 
+
+def meta_price(value):
+    """Meta/JSON prices are machine format ('240.000000'): '.' is always the decimal point."""
+    if value is None:
+        return None
+    v = str(value).strip().replace(",", ".") if str(value).strip().count(",") == 1 and "." not in str(value) else str(value).strip()
+    try:
+        return float(v)
+    except ValueError:
+        return parse_price(value)
+
 GRADES = {"nyskick": "open_box", "mycket bra skick": "returned", "bra skick": "used"}
 NEW_RX = re.compile(r"Ny\s+för\s*([\d\s  .]+)\s*(?::-|kr)", re.I)
 GRADE_RX = re.compile(r"\b(Mycket bra skick|Bra skick|Nyskick)\b", re.I)
@@ -35,7 +46,7 @@ def _meta(root, *names):
 
 def parse_outlet_page(html: str, url: str) -> dict | None:
     root = dom.parse(html)
-    price = parse_price(_meta(root, "product:price:amount", "og:price:amount"))
+    price = meta_price(_meta(root, "product:price:amount", "og:price:amount"))
     if price is None:
         return None
     for s in root.find_all("script") + root.find_all("style"):
