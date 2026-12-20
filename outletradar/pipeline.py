@@ -23,6 +23,14 @@ def load_json(p: Path):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def _age_days(observed: str, run_at: str) -> float:
+    from datetime import datetime
+    try:
+        return (datetime.fromisoformat(run_at) - datetime.fromisoformat(observed)).total_seconds() / 86400
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def build_listing(rec: dict, cfg: dict, stores: dict, run_at: str) -> Listing:
     country = rec.get("country") or cfg["country"]
     price = parse_price(rec.get("price"))
@@ -96,6 +104,8 @@ def run(config_path: Path, db_path: Path, out_dir: Path, only: list[str] | None 
                     dropped["parse_error"] += 1
                     continue
                 reason = check(l, cfg.get("allowed_hosts"))
+                if not reason and cfg.get("max_age_days") and _age_days(l.observed_at, run_at) > cfg["max_age_days"]:
+                    reason = "stale_snapshot"  # a manual snapshot is never shown as current after this
                 if reason:
                     dropped[reason] += 1
                     continue
@@ -112,6 +122,12 @@ def run(config_path: Path, db_path: Path, out_dir: Path, only: list[str] | None 
         store.log_run(cfg["id"], ok, fetched, kept, dict(dropped), err)
         summary[cfg["id"]] = {"ok": ok, "fetched": fetched, "kept": kept, "dropped": dict(dropped), "error": err}
         print(f"[{cfg['id']}] ok={ok}{' partial' if partial else ''} fetched={fetched} kept={kept} dropped={dict(dropped)} {err or ''}")
+    # hide anything not confirmed by a store within N days (old snapshots, sold items on sources that failed)
+    from datetime import datetime, timedelta, timezone
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=cfg_all.get("stale_after_days", 10))).isoformat()
+    store.db.execute("UPDATE listing SET active=0 WHERE active=1 AND last_seen < ?", (cutoff,))
+    for sid in cfg_all.get("retired_sources", []):  # sources removed because their data was wrong
+        store.db.execute("UPDATE listing SET active=0 WHERE source=?", (sid,))
     store.commit()
     export(store, out_dir, cfg_all, run_at)
     return summary
@@ -119,7 +135,12 @@ def run(config_path: Path, db_path: Path, out_dir: Path, only: list[str] | None 
 
 def export(store: Store, out_dir: Path, cfg_all: dict, run_at: str):
     out_dir.mkdir(parents=True, exist_ok=True)
-    listings = store.active()
+    best = {}
+    for d in store.active():
+        k = d.get("url") or d["id"]
+        if k not in best or (d.get("last_seen") or "") > (best[k].get("last_seen") or ""):
+            best[k] = d
+    listings = list(best.values())
     listings.sort(key=lambda d: (-(d.get("discount_pct") or 0), d["price"]))
     (out_dir / "listings.json").write_text(json.dumps(listings, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     meta = {
