@@ -82,6 +82,7 @@ def run(config_path: Path, db_path: Path, out_dir: Path, only: list[str] | None 
             continue
         if offline and cfg["adapter"] != "manual_snapshot":
             continue
+        cfg = dict(cfg, _cursor=store.get_cursor(cfg["id"]))
         adapter = REGISTRY[cfg["adapter"]](cfg, fetcher)
         fetched, kept, dropped, seen, err = 0, 0, Counter(), set(), None
         partial = False
@@ -117,6 +118,9 @@ def run(config_path: Path, db_path: Path, out_dir: Path, only: list[str] | None 
         except Exception as e:  # source down / layout changed: keep previous data, report it
             ok, err = False, f"{type(e).__name__}: {e}"
             traceback.print_exc(file=sys.stderr)
+        attempted = getattr(adapter, "attempted", 0)
+        if attempted:
+            store.set_cursor(cfg["id"], 0 if not partial else cfg["_cursor"] + attempted)
         if ok and not partial and cfg["adapter"] != "manual_snapshot":
             store.mark_missing(cfg["id"], seen)
         store.log_run(cfg["id"], ok, fetched, kept, dict(dropped), err)

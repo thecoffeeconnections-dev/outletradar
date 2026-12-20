@@ -83,7 +83,8 @@ class KjellOutletAdapter(Adapter):
         return list(dict.fromkeys(urls))[: self.cfg.get("max_products", 400)]
 
     def records(self) -> Iterator[dict]:
-        for url in self.discover():
+        for url in self.rotate(self.discover()):
+            self.attempted += 1
             try:
                 rec = parse_outlet_page(self.fetcher.get(url), url)
             except Exception as e:

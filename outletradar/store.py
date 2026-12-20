@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS price (id TEXT, at TEXT, price REAL, PRIMARY KEY (id,
 CREATE TABLE IF NOT EXISTS run (
   at TEXT, source TEXT, ok INTEGER, fetched INTEGER, kept INTEGER, dropped TEXT, error TEXT
 );
+CREATE TABLE IF NOT EXISTS cursor (source TEXT PRIMARY KEY, pos INTEGER);
 CREATE INDEX IF NOT EXISTS listing_active ON listing(active, source);
 """
 
@@ -27,6 +28,13 @@ class Store:
     def __init__(self, path: Path):
         self.db = sqlite3.connect(str(path))
         self.db.executescript(SCHEMA)
+
+    def get_cursor(self, source: str) -> int:
+        row = self.db.execute("SELECT pos FROM cursor WHERE source=?", (source,)).fetchone()
+        return row[0] if row else 0
+
+    def set_cursor(self, source: str, pos: int):
+        self.db.execute("INSERT OR REPLACE INTO cursor(source, pos) VALUES (?, ?)", (source, pos))
 
     def upsert(self, listing_public: dict, seen_at: str):
         lid, src = listing_public["id"], listing_public["source"]

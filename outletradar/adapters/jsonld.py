@@ -133,13 +133,19 @@ class JsonLdAdapter(Adapter):
             pages = self.cfg.get("pages", 1)
             for i in range(1, pages + 1):
                 u = lu.format(page=i) if "{page}" in lu else lu
-                urls += links_from_listing(self.fetcher.get(u), u, pat)
-                if "{page}" not in lu:
+                html = self.fetcher.get(u)
+                found = links_from_listing(html, u, pat)
+                if not found:
+                    sample = [a.attrs.get("href") for a in dom.parse(html).find_all("a") if a.attrs.get("href")][:12]
+                    print(f"  [debug] {u}: {len(html)} bytes, 0 links match {pat!r}; sample hrefs: {sample}")
+                urls += found
+                if "{page}" not in lu or not found:
                     break
         return list(dict.fromkeys(urls))[: self.cfg.get("max_products", 300)]
 
     def records(self) -> Iterator[dict]:
-        for url in self.discover():
+        for url in self.rotate(self.discover()):
+            self.attempted += 1
             try:
                 html = self.fetcher.get(url)
             except Exception as e:  # keep going; health report counts failures

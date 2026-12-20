@@ -58,8 +58,8 @@
    "allowed_hosts": [
     "thenorthface.com"
    ],
-   "enabled": true,
-   "status_note": "Brand outlet, server-rendered with images."
+   "enabled": false,
+   "status_note": "Disabled 2026-12-20: the site answers HTTP 403 to automated requests from the crawler. Needs an affiliate feed or the retailer's permission."
   },
   {
    "id": "ikea_last_chance_se",
@@ -123,8 +123,8 @@
    "allowed_hosts": [
     "inet.se"
    ],
-   "enabled": true,
-   "status_note": "Fyndhörnan: returns, open box and manufacturer replacements, with store stock. Items sell within hours, so it runs every 3 h."
+   "enabled": false,
+   "status_note": "Disabled 2026-12-20: the site answers HTTP 403 to automated requests from the crawler. Needs an affiliate feed or the retailer's permission."
   },
   {
    "id": "cremashop_outlet_se",
@@ -161,7 +161,8 @@
     "kjell.com"
    ],
    "enabled": true,
-   "status_note": "Graded returns read from each outlet page: outlet price, 'Ny för' new price, grade and store stock."
+   "status_note": "Graded returns read from each outlet page: outlet price, 'Ny för' new price, grade and store stock.",
+   "time_budget_s": 1500
   },
   {
    "id": "proshop_demo_se",
@@ -207,5 +208,7 @@
  ],
  "retired_sources": [
   "kjell_outlet_se"
- ]
+ ],
+ "time_budget_s": 900,
+ "total_budget_s": 3600
 }

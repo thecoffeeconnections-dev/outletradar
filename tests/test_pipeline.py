@@ -119,3 +119,11 @@ class Snapshot(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RotationTest(unittest.TestCase):
+    def test_rotate_starts_at_cursor(self):
+        from outletradar.adapters.base import Adapter
+        a = Adapter({"_cursor": 5}, None)
+        self.assertEqual(a.rotate(["a", "b", "c"]), ["c", "a", "b"])
+        self.assertEqual(Adapter({}, None).rotate([]), [])

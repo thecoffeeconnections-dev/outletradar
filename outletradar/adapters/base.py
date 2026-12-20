@@ -20,5 +20,14 @@ class Adapter:
         self.cfg = cfg
         self.fetcher = fetcher
 
+    def rotate(self, urls: list[str]) -> list[str]:
+        """Start where the previous (time-limited) run stopped, so every product is revisited."""
+        self.attempted = 0
+        if not urls:
+            return urls
+        c = int(self.cfg.get("_cursor", 0)) % len(urls)
+        self.total = len(urls)
+        return urls[c:] + urls[:c]
+
     def records(self) -> Iterator[dict]:  # pragma: no cover - interface
         raise NotImplementedError
