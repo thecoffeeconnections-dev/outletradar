@@ -8,7 +8,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -41,13 +41,20 @@ jobs:
           ELGIGANTEN_FEED_URL: ${{ secrets.ELGIGANTEN_FEED_URL }}
         run: |
           for f in data/snapshots/*_se_*.py; do python "$f"; done
-          python -m outletradar --config data/sources/sources_se.json --db data/outletradar_se.sqlite --out public_se/data
+          python -m outletradar --config data/sources/sources_se.json --db data/outletradar_se.sqlite --out public_se/data 2>&1 | tee crawl.log
       - name: Save database
         if: always()
         uses: actions/cache/save@v4
         with:
           path: data/outletradar_se.sqlite
           key: outletradar-db-${{ github.run_id }}
+      - name: Publish crawl status (branch crawl-status, for debugging)
+        if: always()
+        run: |
+          mkdir -p /tmp/st && cp public_se/data/meta.json crawl.log /tmp/st/ 2>/dev/null || true
+          cd /tmp/st && git init -q && git checkout -q -b crawl-status && git add -A
+          git -c user.name=outletradar-bot -c user.email=bot@outletradar.se commit -qm "crawl status $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" crawl-status
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
