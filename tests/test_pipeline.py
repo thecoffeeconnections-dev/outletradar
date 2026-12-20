@@ -127,3 +127,20 @@ class RotationTest(unittest.TestCase):
         a = Adapter({"_cursor": 5}, None)
         self.assertEqual(a.rotate(["a", "b", "c"]), ["c", "a", "b"])
         self.assertEqual(Adapter({}, None).rotate([]), [])
+
+
+class ProductPageTest(unittest.TestCase):
+    def test_bauhaus_meta_price_and_ord_pris(self):
+        from outletradar.adapters.product_page import parse_product_page
+        html = (Path(__file__).parent / "fixtures/bauhaus_product.html").read_text(encoding="utf-8")
+        r = parse_product_page(html, "https://www.bauhaus.se/kladstang-elfa-hilan-480mm-krom",
+                               {"regular_rx": r"Ord\. pris:?\s*([\d\s\u00a0.,]+)\s*kr"})
+        self.assertEqual((r["price"], r["regular_price"]), (10.0, 66.0))
+        self.assertEqual(r["title"], "KLÄDSTÅNG ELFA HILAN 480MM KROM")
+        self.assertTrue(r["image_url"].endswith("1317360_11.jpg"))
+
+    def test_no_regular_price_means_no_discount(self):
+        from outletradar.adapters.product_page import parse_product_page
+        html = '<meta property="product:price:amount" content="299"><h1>Stekpanna</h1>'
+        r = parse_product_page(html, "https://www.jula.se/x-1/", {"regular_rx": r"Rek\. ca pris:?\s*([\d\s.,]+)"})
+        self.assertIsNone(r["regular_price"])

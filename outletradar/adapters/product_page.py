@@ -1,0 +1,91 @@
+"""Generic adapter for outlet/sale listings whose product pages carry price meta tags.
+
+Discovers product links on listing pages (link_pattern, {page} placeholder), then
+reads each product page:
+  price:    <meta property="product:price:amount"> (or og:price:amount), else schema.org JSON-LD
+  regular:  regex `regular_rx` on the page text (e.g. "Ord. pris 66,00 kr"), else JSON-LD ListPrice
+  title:    h1, else og:title;  image: og:image
+Only what the store prints is used: no regular price on the page means no discount is shown.
+"""
+from __future__ import annotations
+
+import re
+from typing import Iterator
+
+from .base import Adapter, register
+from . import dom
+from .jsonld import extract_products, links_from_listing
+from ..normalize import parse_price
+
+
+def _meta(root, *names):
+    for m in root.find_all("meta"):
+        k = m.attrs.get("property") or m.attrs.get("name") or ""
+        if k in names and m.attrs.get("content"):
+            return m.attrs["content"].strip()
+    return None
+
+
+def parse_product_page(html: str, url: str, cfg: dict) -> dict | None:
+    root = dom.parse(html)
+    ld = next(iter(extract_products(html, url)), {})
+    price = parse_price(_meta(root, "product:price:amount", "og:price:amount")) or parse_price(ld.get("price"))
+    if price is None:
+        return None
+    for s in root.find_all("script") + root.find_all("style"):
+        s.children = []
+    text = root.get_text(" ")
+    h1 = next(iter(root.find_all("h1")), None)
+    title = (h1.get_text(" ").strip() if h1 else "") or _meta(root, "og:title") or ld.get("title") or ""
+    title = re.sub(r"\s+", " ", re.sub(r"\s*[|]\s*[^|]+$", "", title)).strip()
+    if not title:
+        return None
+    regular = None
+    if cfg.get("regular_rx"):
+        m = re.search(cfg["regular_rx"], text, re.I)
+        if m:
+            regular = parse_price(m.group(1))
+    regular = regular or parse_price(ld.get("regular_price"))
+    stock = re.search(cfg["stock_rx"], text, re.I) if cfg.get("stock_rx") else None
+    return {
+        "title": title,
+        "price": price,
+        "regular_price": regular if regular and regular > price else None,
+        "currency": _meta(root, "product:price:currency") or ld.get("currency") or cfg.get("currency", "SEK"),
+        "condition_text": cfg.get("condition_text"),
+        "url": url,
+        "image_url": _meta(root, "og:image") or ld.get("image_url"),
+        "brand": ld.get("brand"),
+        "availability_text": stock.group(0) if stock else None,
+    }
+
+
+@register("product_page")
+class ProductPageAdapter(Adapter):
+    def discover(self) -> list[str]:
+        pat = self.cfg["link_pattern"]
+        urls: list[str] = []
+        for lu in self.cfg.get("listing_urls", []):
+            for i in range(1, self.cfg.get("pages", 1) + 1):
+                u = lu.format(page=i)
+                html = self.fetcher.get(u)
+                found = links_from_listing(html, u, pat)
+                if not found:
+                    sample = [a.attrs.get("href") for a in dom.parse(html).find_all("a") if a.attrs.get("href")][:12]
+                    print(f"  [debug] {u}: {len(html)} bytes, 0 links match {pat!r}; sample hrefs: {sample}")
+                    break
+                urls += found
+                if "{page}" not in lu:
+                    break
+        return list(dict.fromkeys(urls))[: self.cfg.get("max_products", 400)]
+
+    def records(self) -> Iterator[dict]:
+        for url in self.rotate(self.discover()):
+            self.attempted += 1
+            try:
+                rec = parse_product_page(self.fetcher.get(url), url, self.cfg)
+            except Exception as e:
+                yield {"_error": f"{url}: {e}"}
+                continue
+            if rec:
+                yield rec

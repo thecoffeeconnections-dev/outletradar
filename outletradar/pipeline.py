@@ -112,6 +112,8 @@ def run(config_path: Path, db_path: Path, out_dir: Path, only: list[str] | None 
                     continue
                 pub = l.to_public()
                 store.upsert(pub, l.observed_at if cfg["adapter"] == "manual_snapshot" else run_at)
+                if kept < 3 and cfg["adapter"] != "manual_snapshot":  # spot-check line in the crawl log
+                    print(f"  [sample] {pub['title'][:60]!r} {pub['price']} (ord {pub.get('regular_price')}) {pub['condition']} {pub['url']}")
                 seen.add(pub["id"])
                 kept += 1
             ok = fetched > 0 and err is None

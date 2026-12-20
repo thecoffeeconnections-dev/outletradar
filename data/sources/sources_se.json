@@ -100,18 +100,6 @@
    "status_note": "IKEA Cirkulärbutik (begagnat, visningsex.) per varuhus: listorna laddas bara i webbläsaren och är inte läsbara utan headless-arbetare eller samarbete med IKEA."
   },
   {
-   "id": "jula_outlet_se",
-   "adapter": "jsonld",
-   "retailer": "Jula",
-   "country": "SE",
-   "listing_urls": [
-    "https://www.jula.se/catalog/outlet"
-   ],
-   "link_pattern": "/catalog/.+-\\d+/$",
-   "enabled": false,
-   "status_note": "Outlet list is readable but exposes no product links or images to a plain reader. To verify with a real crawler run."
-  },
-  {
    "id": "inet_fynd_se",
    "adapter": "inet",
    "retailer": "Inet",
@@ -204,6 +192,49 @@
    "country": "SE",
    "enabled": false,
    "status_note": "Demo/B-varor are JS-rendered. Needs an affiliate feed."
+  },
+  {
+   "id": "jula_outlet_se",
+   "adapter": "product_page",
+   "retailer": "Jula",
+   "country": "SE",
+   "currency": "SEK",
+   "listing_urls": [
+    "https://www.jula.se/catalog/outlet/"
+   ],
+   "pages": 1,
+   "link_pattern": "/catalog/outlet/outlet/outlet-produkter/[^/]+/[^/]+-\\d+/?$",
+   "regular_rx": "Rek\\. ca pris:?\\s*([\\d\\s\\u00a0.,]+)",
+   "stock_rx": "Finns i \\d+ varuhus",
+   "default_condition": "clearance",
+   "condition_text": "Jula Outlet: tillfälliga partier, andrasortering eller reparerade produkter",
+   "max_products": 120,
+   "allowed_hosts": [
+    "jula.se"
+   ],
+   "enabled": true,
+   "status_note": "Jula Outlet (server-rendered listing, product pages read for price and image)."
+  },
+  {
+   "id": "bauhaus_fynd_se",
+   "adapter": "product_page",
+   "retailer": "Bauhaus",
+   "country": "SE",
+   "currency": "SEK",
+   "listing_urls": [
+    "https://www.bauhaus.se/kampanj/utvalda-fynd?p={page}"
+   ],
+   "pages": 30,
+   "link_pattern": "^(?:https://www\\.bauhaus\\.se)?/[a-z0-9]+(?:-[a-z0-9]+){2,}$",
+   "regular_rx": "Ord\\. pris:?\\s*([\\d\\s\\u00a0.,]+)\\s*kr",
+   "default_condition": "clearance",
+   "condition_text": "Bauhaus Utvalda fynd",
+   "max_products": 700,
+   "allowed_hosts": [
+    "bauhaus.se"
+   ],
+   "enabled": true,
+   "status_note": "Bauhaus 'Utvalda fynd': listing pages ?p=N, price and Ord. pris from each product page."
   }
  ],
  "retired_sources": [
