@@ -166,3 +166,4 @@ class CremashopTest(unittest.TestCase):
         self.assertEqual((r["price"], r["regular_price"]), (15289.0, 17489.0))
         self.assertEqual(r["condition_text"], "Used once, packaging damaged.")
         self.assertEqual(r["category"], "coffee")
+        self.assertEqual(r["image_url"], "https://www.cremashop.se/media/cache/product_large/content/products/rocket/appartamento-tca/13078-abc.jpg")

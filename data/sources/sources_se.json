@@ -136,7 +136,8 @@
    "condition_text": "Cremashop outlet: demo, kort testad, garantiservad eller skadad förpackning (se produktsidan)",
    "price_rx": "Price\\s+([\\d\\s\\u00a0]+)\\s*kr\\s+with VAT",
    "condition_rx": "Product condition\\s+(.{5,200}?)\\s+The (?:product|device|machine)[^.]{0,30}warranty",
-   "category": "coffee"
+   "category": "coffee",
+   "image_pattern": "/content/products/.+\\.(?:jpe?g|png|webp)"
   },
   {
    "id": "kjell_outlet_v2",

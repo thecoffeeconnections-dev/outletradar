@@ -37,6 +37,23 @@ def _meta(root, *names):
     return None
 
 
+def _find_image(root, base_url: str, pattern: str | None):
+    """First product photo whose URL matches `pattern` (used when og:image is only the shop logo)."""
+    if not pattern:
+        return None
+    from urllib.parse import urljoin
+    rx = re.compile(pattern)
+    for tag in root.find_all("img") + root.find_all("source") + root.find_all("a") + root.find_all("link"):
+        for attr in ("src", "data-src", "data-lazy-src", "srcset", "data-srcset", "href"):
+            v = tag.attrs.get(attr)
+            if not v:
+                continue
+            for cand in (c.strip().split(" ")[0] for c in v.split(",")):
+                if cand and rx.search(cand):
+                    return urljoin(base_url, cand)
+    return None
+
+
 def parse_product_page(html: str, url: str, cfg: dict) -> dict | None:
     root = dom.parse(html)
     ld = next(iter(extract_products(html, url)), {})
@@ -72,7 +89,8 @@ def parse_product_page(html: str, url: str, cfg: dict) -> dict | None:
         "condition_text": (cond.group(1).strip() if cond else None) or cfg.get("condition_text"),
         "category": cfg.get("category"),
         "url": url,
-        "image_url": _meta(root, "og:image") or ld.get("image_url"),
+        "image_url": (_find_image(root, url, cfg["image_pattern"]) if cfg.get("image_pattern")
+                      else _meta(root, "og:image") or ld.get("image_url")),
         "brand": ld.get("brand"),
         "availability_text": stock.group(0) if stock else None,
     }
@@ -109,6 +127,10 @@ class ProductPageAdapter(Adapter):
             except Exception as e:
                 yield {"_error": f"{url}: {e}"}
                 continue
+            if rec and self.cfg.get("image_pattern") and not rec.get("image_url") and not getattr(self, "_img_debugged", False):
+                self._img_debugged = True
+                imgs = [i.attrs.get("src") or i.attrs.get("data-src") or i.attrs.get("srcset") for i in dom.parse(self.fetcher.get(url)).find_all("img")]
+                print(f"  [debug] no image matching {self.cfg['image_pattern']!r} on {url}; img attrs: {imgs[:12]}")
             if rec:
                 yield rec
             elif not getattr(self, "_debugged", False):
