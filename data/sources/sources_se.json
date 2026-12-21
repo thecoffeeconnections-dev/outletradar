@@ -131,9 +131,12 @@
     "cremashop.se"
    ],
    "enabled": true,
-   "status_note": "Outlet: demo units, briefly tested or warranty-serviced machines and dented packaging. One unit per listing.",
-   "regular_rx": "(?:Regular price|Ordinarie pris|Ord\\. pris)[^\\d]{0,20}([\\d\\s\\u00a0.,]+)",
-   "condition_text": "Cremashop outlet: demo, kort testad, garantiservad eller skadad förpackning (se produktsidan)"
+   "status_note": "Cremashop outlet: one unit per page; price, ordinary price and condition read from the page text ('Price X kr with VAT Y kr').",
+   "regular_rx": "with VAT\\s+([\\d\\s\\u00a0]+)\\s*kr",
+   "condition_text": "Cremashop outlet: demo, kort testad, garantiservad eller skadad förpackning (se produktsidan)",
+   "price_rx": "Price\\s+([\\d\\s\\u00a0]+)\\s*kr\\s+with VAT",
+   "condition_rx": "Product condition\\s+(.{5,200}?)\\s+The (?:product|device|machine)[^.]{0,30}warranty",
+   "category": "coffee"
   },
   {
    "id": "kjell_outlet_v2",

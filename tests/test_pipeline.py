@@ -153,3 +153,16 @@ class MetaPriceTest(unittest.TestCase):
         self.assertEqual(meta_price("2835.000000000"), 2835.0)
         self.assertEqual(meta_price("45.000"), 45.0)
         self.assertEqual(meta_price("99,90"), 99.9)
+
+
+class CremashopTest(unittest.TestCase):
+    def test_outlet_price_regular_and_condition_from_text(self):
+        import json as _j
+        from outletradar.adapters.product_page import parse_product_page
+        cfg = next(s for s in _j.loads((Path(__file__).parents[1] / "data/sources/sources_se.json").read_text())["sources"]
+                   if s["id"] == "cremashop_outlet_se")
+        html = (Path(__file__).parent / "fixtures/cremashop_outlet.html").read_text(encoding="utf-8")
+        r = parse_product_page(html, "https://www.cremashop.se/en/outlet/29", cfg)
+        self.assertEqual((r["price"], r["regular_price"]), (15289.0, 17489.0))
+        self.assertEqual(r["condition_text"], "Used once, packaging damaged.")
+        self.assertEqual(r["category"], "coffee")

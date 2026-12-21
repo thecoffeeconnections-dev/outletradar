@@ -63,12 +63,14 @@ def parse_product_page(html: str, url: str, cfg: dict) -> dict | None:
             regular = parse_price(m.group(1))
     regular = regular or parse_price(ld.get("regular_price"))
     stock = re.search(cfg["stock_rx"], text, re.I) if cfg.get("stock_rx") else None
+    cond = re.search(cfg["condition_rx"], text, re.I | re.S) if cfg.get("condition_rx") else None
     return {
         "title": title,
         "price": price,
         "regular_price": regular if regular and regular > price else None,
         "currency": _meta(root, "product:price:currency") or ld.get("currency") or cfg.get("currency", "SEK"),
-        "condition_text": cfg.get("condition_text"),
+        "condition_text": (cond.group(1).strip() if cond else None) or cfg.get("condition_text"),
+        "category": cfg.get("category"),
         "url": url,
         "image_url": _meta(root, "og:image") or ld.get("image_url"),
         "brand": ld.get("brand"),
