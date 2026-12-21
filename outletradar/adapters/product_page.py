@@ -41,6 +41,11 @@ def parse_product_page(html: str, url: str, cfg: dict) -> dict | None:
     root = dom.parse(html)
     ld = next(iter(extract_products(html, url)), {})
     price = meta_price(_meta(root, "product:price:amount", "og:price:amount")) or parse_price(ld.get("price"))
+    if price is None and cfg.get("price_rx"):
+        for x in root.find_all("script") + root.find_all("style"):
+            x.children = []
+        m = re.search(cfg["price_rx"], root.get_text(" "), re.I)
+        price = parse_price(m.group(1)) if m else None
     if price is None:
         return None
     for s in root.find_all("script") + root.find_all("style"):
@@ -109,3 +114,11 @@ class ProductPageAdapter(Adapter):
                 html = self.fetcher.get(url)
                 metas = [(m.attrs.get("property") or m.attrs.get("name")) for m in dom.parse(html).find_all("meta")]
                 print(f"  [debug] no price on {url}: {len(html)} bytes, ld+json={'ld+json' in html}, metas={[m for m in metas if m][:25]}")
+                import re as _re
+                types = _re.findall(r'"@type"\s*:\s*"([^"]+)"', html)[:15]
+                root = dom.parse(html)
+                for x in root.find_all("script") + root.find_all("style"):
+                    x.children = []
+                txt = root.get_text(" ")
+                prices = [txt[max(0, m.start()-60):m.end()+20].replace("\n", " ") for m in _re.finditer(r"(?:\d[\d\s\u00a0.,]*\s?(?:kr|SEK|:-)|SEK\s?\d[\d\s,.]*)", txt)][:4]
+                print(f"  [debug] ld types={types}; price texts={prices}")
