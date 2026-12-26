@@ -1,0 +1,27 @@
+[snapshot_se] ok=True fetched=212 kept=0 dropped={'stale_snapshot': 212} 
+  [sample] 'ONLPEPPER S/S SLIT DRESS CS JRS - COFFEE BEAN' 257.97 (ord None) clearance https://www.booztlet.com/se/sv/only/onlpepper-s-s-slit-dress-cs-jrs_33154695/233027170
+  [sample] 'ONLPEPPER S/S SLIT DRESS CS JRS - COFFEE BEAN' 257.97 (ord None) clearance https://www.booztlet.com/se/sv/only/onlpepper-s-s-slit-dress-cs-jrs_33154695/233027201
+  [sample] 'ONLPEPPER S/S SLIT DRESS CS JRS - COFFEE BEAN' 257.97 (ord None) clearance https://www.booztlet.com/se/sv/only/onlpepper-s-s-slit-dress-cs-jrs_33154695/233027180
+[booztlet_se] ok=True partial fetched=505 kept=406 dropped={'out_of_stock': 99} 
+  [sample] 'KIVIK 1-sits bäddsoffa - Gunnared beige' 5195.0 (ord None) last_chance https://www.ikea.com/se/sv/p/kivik-1-sits-baeddsoffa-gunnared-beige-s79482755/
+  [sample] 'KIVIK 1-sits bäddsoffa - Tresund ljusbeige' 5695.0 (ord None) last_chance https://www.ikea.com/se/sv/p/kivik-1-sits-baeddsoffa-tresund-ljusbeige-s09470237/
+  [sample] 'KIVIK 1-sits bäddsoffa - Tallmyra mörkgrön' 5995.0 (ord None) last_chance https://www.ikea.com/se/sv/p/kivik-1-sits-baeddsoffa-tallmyra-moerkgroen-s99482778/
+[ikea_last_chance_se] ok=True fetched=77 kept=73 dropped={'out_of_stock': 4} 
+  [sample] 'Eureka Mignon Libra 65 All Purpose 16CR Coffee Grinder, Blac' 7229.0 (ord 8359.0) used https://www.cremashop.se/en/outlet/218
+  [sample] 'Wilfa Daily CG2G-260 Coffee Grinder' 789.0 (ord 889.0) used https://www.cremashop.se/en/outlet/217
+  [sample] 'Fellow Electric Atmos Vacuum Canister 700 ml, Matte Black St' 899.0 (ord 1009.0) demo https://www.cremashop.se/en/outlet/214
+[cremashop_outlet_se] ok=True fetched=33 kept=33 dropped={} 
+  [sample] 'DECT-telefon Alecto FX-6000 (1 lur + basstation)' 560.0 (ord 799.0) open_box https://www.kjell.com/se/outlet/hem-fritid/fast-telefoni/telefoner/dect-telefon-alecto-fx-6000-1-lur-basstation-p26093?outlet=c
+  [sample] 'One For All Multi TV Fjärrkontroll' 213.0 (ord None) open_box https://www.kjell.com/se/outlet/ljud-bild/tv-tillbehor/fjarrkontroller/universalfjarrkontroll/one-for-all-multi-tv-fjarrkontroll-p66024?outlet=a
+  [sample] 'WiiM Pro ljudstreamer' 1718.0 (ord 2290.0) returned https://www.kjell.com/se/outlet/ljud-bild/musikspelare-radio/musikmottagare-sandare/wiim-pro-ljudstreamer-p24476?outlet=b
+[kjell_outlet_v2] ok=True fetched=400 kept=400 dropped={} 
+  [sample] 'Packtejp 50 m' 10.0 (ord None) clearance https://www.jula.se/catalog/outlet/outlet/outlet-produkter/outlet-bygg-och-farg/packtejp-030640/
+  [sample] 'Stekpanna Ø22 cm' 299.0 (ord None) clearance https://www.jula.se/catalog/outlet/outlet/outlet-produkter/outlet-hem-och-hushall/stekpanna-1066148/
+  [sample] 'Rödvinglas 6-pk 53 cl' 99.9 (ord None) clearance https://www.jula.se/catalog/outlet/outlet/outlet-produkter/outlet-hem-och-hushall/rodvinglas-1065591/
+[jula_outlet_se] ok=True fetched=40 kept=40 dropped={} 
+  [sample] 'STRÅLSAMLARE WENKO VATTENSPARANDE KÖK LÅNG M22/M24 6L' 100.0 (ord 119.0) clearance https://www.bauhaus.se/stralsamlare-wenko-vattensparande-kok-lang-m22-m24-6l
+  [sample] 'DUSCHHYLLA T&B MATTSVART 25CM' 500.0 (ord 949.0) clearance https://www.bauhaus.se/duschhylla-t-b-mattsvart-25cm
+  [sample] 'TILL OCH FRÅNLUFTSDON EUROPLAST Ø125MM VIT' 50.0 (ord 109.0) clearance https://www.bauhaus.se/till-och-franluftsdon-europlast-o125mm-vit
+  [debug] no price on https://www.bauhaus.se/returer-och-reklamation: 218588 bytes, ld+json=False, metas=['title', 'description', 'keywords', 'robots', 'viewport', 'format-detection', 'theme-color', 'theme-color', 'facebook-domain-verification', 'google-site-verification']
+  [debug] ld types=[]; price texts=['er och reklamation Just nu: Fri frakt på beställningar över 4 000 kronor*. Läs mer här! ', 'ager, i godkänt skick. Retursätt Returkostnad Exempel Paket 99,00 kr Lampor, blandare St', 'rkostnad Exempel Paket 99,00 kr Lampor, blandare Styckegods 395,00 kr Gräsklippare, utemö', ' blandare Styckegods 395,00 kr Gräsklippare, utemöbler Pall 795,00 kr Fönster, dörrar Spe']
+[bauhaus_fynd_se] ok=True partial fetched=262 kept=246 dropped={'implausible_discount': 16} 
