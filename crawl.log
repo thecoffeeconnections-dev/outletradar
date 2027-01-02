@@ -1,0 +1,27 @@
+[snapshot_se] ok=True fetched=212 kept=0 dropped={'stale_snapshot': 212} 
+  [sample] 'Quilt – Etnisk - CHARCOAL/OFF WHITE' 299.4 (ord None) clearance https://www.booztlet.com/se/sv/au-maison/quiltethnic_32614968/223263391
+  [sample] 'Quilt – Etnisk - BLUE' 324.35 (ord None) clearance https://www.booztlet.com/se/sv/au-maison/quilt-ethnic_32614968/227656756
+  [sample] 'Quilt – Etnisk - BLUE' 324.35 (ord None) clearance https://www.booztlet.com/se/sv/au-maison/quilt-ethnic_32614968/224589864
+[booztlet_se] ok=True partial fetched=138 kept=115 dropped={'out_of_stock': 23} 
+  [sample] 'SKYNKE Bärkasse - blekgul/flerfärgad 45x36 cm' 5.0 (ord None) last_chance https://www.ikea.com/se/sv/p/skynke-baerkasse-blekgul-flerfaergad-20624785/
+  [sample] 'DRÖNA Låda - svart/off-white 33x38x33 cm' 39.0 (ord None) last_chance https://www.ikea.com/se/sv/p/droena-lada-svart-off-white-10625714/
+  [sample] 'DRÖNA Låda - svart/mönstrad 33x38x33 cm' 39.0 (ord None) last_chance https://www.ikea.com/se/sv/p/droena-lada-svart-moenstrad-90610186/
+[ikea_last_chance_se] ok=True fetched=57 kept=57 dropped={} 
+  [sample] 'Eureka Mignon Libra 65 All Purpose 16CR Coffee Grinder, Blac' 7229.0 (ord 8359.0) used https://www.cremashop.se/en/outlet/218
+  [sample] 'Wilfa Daily CG2G-260 Coffee Grinder' 789.0 (ord 889.0) used https://www.cremashop.se/en/outlet/217
+  [sample] 'Fellow Electric Atmos Vacuum Canister 700 ml, Matte Black St' 899.0 (ord 1009.0) demo https://www.cremashop.se/en/outlet/214
+[cremashop_outlet_se] ok=True fetched=31 kept=31 dropped={} 
+  [sample] 'TP-Link Tapo C125 Övervakningskamera' 495.0 (ord 549.0) open_box https://www.kjell.com/se/outlet/sakerhet-overvakning/kameraovervakning/overvakningskameror/natverkskameror/tp-link-tapo-c125-overvakningskamera-p65453?outlet=a
+  [sample] '8Bitdo Ultimate 2C Trådlös handkontroll med Hall Effect Mint' 298.0 (ord None) open_box https://www.kjell.com/se/outlet/tv-spel-gaming/handkontroller/tradlosa-handkontroller/8bitdo-ultimate-2c-tradlos-handkontroll-med-hall-effect-mint-p66273?outlet=a
+  [sample] 'Nothing CMF Watch Pro 2 Dark Grey' 441.0 (ord 490.0) open_box https://www.kjell.com/se/outlet/mobilt/smartklockor-och-ringar/traningsklockor/nothing-cmf-watch-pro-2-dark-grey-p60017?outlet=a
+[kjell_outlet_v2] ok=True fetched=400 kept=400 dropped={} 
+  [sample] 'Packtejp 50 m' 10.0 (ord None) clearance https://www.jula.se/catalog/outlet/outlet/outlet-produkter/outlet-bygg-och-farg/packtejp-030640/
+  [sample] 'Stekpanna Ø22 cm' 299.0 (ord None) clearance https://www.jula.se/catalog/outlet/outlet/outlet-produkter/outlet-hem-och-hushall/stekpanna-1066148/
+  [sample] 'Vinglas 6-pk 37 cl' 99.9 (ord None) clearance https://www.jula.se/catalog/outlet/outlet/outlet-produkter/outlet-hem-och-hushall/vinglas-1065590/
+[jula_outlet_se] ok=True fetched=40 kept=40 dropped={} 
+  [debug] no price on https://www.bauhaus.se/fri-frakt-kampanj: 184392 bytes, ld+json=False, metas=['title', 'description', 'keywords', 'robots', 'viewport', 'format-detection', 'theme-color', 'theme-color', 'facebook-domain-verification', 'google-site-verification']
+  [debug] ld types=[]; price texts=['Just nu: Fri frakt när du köper för 4 000:- Just nu: Fri frakt ', ' köper för 4 000:- Just nu: Fri frakt på beställningar över 4 000 kronor*. Läs mer här! ', 'a sidor Logga in som företagskund på mina sidor Beställ för 4 000:- och få fri frakt! *', 'sjärn, ved & pellets. Erbjudandet om fri frakt vid köp över 4 000 kr gäller just nu och ']
+  [sample] 'STAPLINGSADAPTER 40X30 CM' 25.0 (ord 139.0) clearance https://www.bauhaus.se/staplingsadapter-40x30-cm
+  [sample] 'STAPLINGSADAPTER SURPLUS SYSTEMS' 25.0 (ord 159.0) clearance https://www.bauhaus.se/staplingsadapter-surplus-systems
+  [sample] 'DYCKERT SUKI 1,0X14MM' 10.0 (ord 29.95) clearance https://www.bauhaus.se/dyckert-suki-1-0x14mm
+[bauhaus_fynd_se] ok=True fetched=245 kept=233 dropped={'implausible_discount': 12} 
